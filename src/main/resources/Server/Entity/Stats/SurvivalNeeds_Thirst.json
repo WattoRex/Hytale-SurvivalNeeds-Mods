@@ -1,0 +1,9 @@
+{
+  "Id": "SurvivalNeeds_Thirst",
+  "InitialValue": 100.0,
+  "Min": 0.0,
+  "Max": 100.0,
+  "Shared": false,
+  "IgnoreInvulnerability": true,
+  "ResetType": "MaxValue"
+}

@@ -1,0 +1,90 @@
+$C = "../Common.ui";
+
+@Title = LabelStyle(FontSize: 22, TextColor: #ffffff, RenderBold: true, HorizontalAlignment: Center);
+@Mock = LabelStyle(FontSize: 14, TextColor: #ffffff, HorizontalAlignment: Center, VerticalAlignment: Center);
+@Text = LabelStyle(FontSize: 15, TextColor: #d0d6e0, VerticalAlignment: Center);
+
+Group {
+  // Aperçu du HUD de base (repères seulement)
+  Group {
+    Anchor: (Bottom: 0, Width: 900, Height: 150);
+
+      Label { Anchor: (Left: 0, Bottom: 38, Width: 73, Height: 74); Background: #1c2a44(0.85); Style: @Mock; Text: "W"; }
+      Label { Anchor: (Left: 101, Bottom: 38, Width: 74, Height: 74); Background: #1c2a44(0.85); Style: @Mock; Text: "1"; }
+      Label { Anchor: (Left: 179, Bottom: 38, Width: 74, Height: 74); Background: #1c2a44(0.85); Style: @Mock; Text: "2"; }
+      Label { Anchor: (Left: 257, Bottom: 38, Width: 74, Height: 74); Background: #1c2a44(0.85); Style: @Mock; Text: "3"; }
+      Label { Anchor: (Left: 335, Bottom: 38, Width: 74, Height: 74); Background: #1c2a44(0.85); Style: @Mock; Text: "4"; }
+      Label { Anchor: (Left: 413, Bottom: 38, Width: 74, Height: 74); Background: #1c2a44(0.85); Style: @Mock; Text: "5"; }
+      Label { Anchor: (Left: 491, Bottom: 38, Width: 74, Height: 74); Background: #1c2a44(0.85); Style: @Mock; Text: "6"; }
+      Label { Anchor: (Left: 569, Bottom: 38, Width: 74, Height: 74); Background: #1c2a44(0.85); Style: @Mock; Text: "7"; }
+      Label { Anchor: (Left: 647, Bottom: 38, Width: 74, Height: 74); Background: #1c2a44(0.85); Style: @Mock; Text: "8"; }
+      Label { Anchor: (Left: 725, Bottom: 38, Width: 74, Height: 74); Background: #1c2a44(0.85); Style: @Mock; Text: "9"; }
+      Group { Anchor: (Left: 101, Bottom: 119, Width: 345, Height: 14); Background: #9fb4f0(0.9); }
+      Group { Anchor: (Left: 454, Bottom: 119, Width: 345, Height: 14); Background: #9fb4f0(0.9); }
+  }
+
+  Label {
+    Anchor: (Top: 6, Width: 480, Height: 22);
+    Background: #1c2a44(0.75);
+    Style: @Mock;
+    Text: "Compass";
+  }
+
+  Label {
+    Anchor: (Right: 50, Bottom: 50, Width: 170, Height: 114);
+    Background: #1c2a44(0.6);
+    Style: @Mock;
+    Text: "Key hints";
+  }
+
+  Group #Panel {
+    Anchor: (Width: 560, Height: 350);
+    Background: #111822(0.92);
+    LayoutMode: Top;
+    Padding: (Full: 20);
+
+    Label #Title {
+      Anchor: (Height: 30, Bottom: 14);
+      Style: @Title;
+      Text: "HUD Settings";
+    }
+
+    Group {
+      Anchor: (Height: 44, Bottom: 8);
+      LayoutMode: Left;
+      $C.@TextButton #Hunger { @Text = "Hunger"; Anchor: (Width: 255, Height: 44, Right: 10); }
+      $C.@TextButton #Thirst { @Text = "Thirst"; Anchor: (Width: 255, Height: 44); }
+    }
+
+    Label #Selected { Anchor: (Height: 26, Bottom: 10); Style: @Text; Text: ""; }
+
+    Group {
+      Anchor: (Height: 24, Bottom: 14);
+      LayoutMode: Left;
+      Label { Anchor: (Width: 120); Style: @Text; Text: "Horizontal"; }
+      Slider #X { Anchor: (Width: 400, Height: 20); Style: $C.@DefaultSliderStyle; Min: 0; Max: 1900; Step: 2; Value: 0; }
+    }
+
+    Group {
+      Anchor: (Height: 24, Bottom: 14);
+      LayoutMode: Left;
+      Label { Anchor: (Width: 120); Style: @Text; Text: "Vertical"; }
+      Slider #Y { Anchor: (Width: 400, Height: 20); Style: $C.@DefaultSliderStyle; Min: 0; Max: 1050; Step: 2; Value: 0; }
+    }
+
+    Group {
+      Anchor: (Height: 24, Bottom: 20);
+      LayoutMode: Left;
+      Label { Anchor: (Width: 120); Style: @Text; Text: "Length"; }
+      Slider #Length { Anchor: (Width: 400, Height: 20); Style: $C.@DefaultSliderStyle; Min: 40; Max: 600; Step: 5; Value: 160; }
+    }
+
+    Group {
+      Anchor: (Height: 44);
+      LayoutMode: Left;
+      $C.@TextButton #Toggle { @Text = "Show / hide"; Anchor: (Width: 200, Height: 44, Right: 10); }
+      $C.@TextButton #Reset { @Text = "Default"; Anchor: (Width: 150, Height: 44, Right: 10); }
+      $C.@TextButton #Done { @Text = "Done"; Anchor: (Width: 150, Height: 44); }
+    }
+  }
+}

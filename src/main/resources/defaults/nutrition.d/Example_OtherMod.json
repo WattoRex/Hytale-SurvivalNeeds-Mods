@@ -1,0 +1,20 @@
+{
+  "_Help": "Template file for another mod: copy it into plugin-data/SurvivalNeeds/nutrition.d/ . No code required. The server owner can always override it in Nutrition.json.",
+  "Items": {
+    "_OtherMod_Stew": {
+      "Hunger": 55,
+      "Thirst": 10
+    }
+  },
+  "Patterns": [
+    {
+      "Match": "OtherMod_Fruit_*",
+      "Hunger": 8,
+      "Thirst": 6
+    },
+    {
+      "Match": "OtherMod_Drink_*",
+      "Thirst": 30
+    }
+  ]
+}

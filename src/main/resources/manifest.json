@@ -1,0 +1,10 @@
+{
+  "Group": "dev.survivalneeds",
+  "Name": "SurvivalNeeds",
+  "Version": "0.5.0",
+  "ServerVersion": ">=0.8.0",
+  "Description": "Hunger and thirst bars that other mods can extend.",
+  "Main": "dev.survivalneeds.SurvivalNeedsPlugin",
+  "Authors": [{ "Name": "WattoRex" }],
+  "IncludesAssetPack": true
+}

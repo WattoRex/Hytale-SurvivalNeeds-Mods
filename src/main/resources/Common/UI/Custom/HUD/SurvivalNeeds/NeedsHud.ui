@@ -1,0 +1,45 @@
+// HUD faim / soif : deux barres horizontales avec icône.
+// ATTENTION : syntaxe .ui non vérifiée contre le client (voir README). Les ids (#HungerBar, #ThirstBar,
+// #SurvivalNeedsRoot) sont utilisés par NeedsHud.java : ne pas les renommer sans changer le code.
+
+@IconHunger = PatchStyle(TexturePath: "icon_hunger.png");
+@IconThirst = PatchStyle(TexturePath: "icon_thirst.png");
+@BarBg      = PatchStyle(TexturePath: "bar_bg.png");
+@BarHunger  = PatchStyle(TexturePath: "bar_hunger.png");
+@BarThirst  = PatchStyle(TexturePath: "bar_thirst.png");
+
+Group #SurvivalNeedsRoot {
+  Anchor: (Left: 0, Right: 0, Top: 0, Bottom: 0);
+
+  Group #HungerRow {
+    Anchor: (Left: 24, Bottom: 142, Width: 190, Height: 24);
+    LayoutMode: Left;
+
+    Group #HungerIcon {
+      Anchor: (Width: 24, Height: 24, Right: 6);
+      Background: @IconHunger;
+    }
+    ProgressBar #HungerBar {
+      Anchor: (Width: 160, Height: 12, Top: 6);
+      Value: 1.0;
+      Background: @BarBg;
+      Bar: @BarHunger;
+    }
+  }
+
+  Group #ThirstRow {
+    Anchor: (Left: 24, Bottom: 110, Width: 190, Height: 24);
+    LayoutMode: Left;
+
+    Group #ThirstIcon {
+      Anchor: (Width: 24, Height: 24, Right: 6);
+      Background: @IconThirst;
+    }
+    ProgressBar #ThirstBar {
+      Anchor: (Width: 160, Height: 12, Top: 6);
+      Value: 1.0;
+      Background: @BarBg;
+      Bar: @BarThirst;
+    }
+  }
+}
