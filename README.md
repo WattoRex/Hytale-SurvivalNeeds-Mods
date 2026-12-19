@@ -1,4 +1,4 @@
-# SurvivalNeeds Hunger & Thirst for Hytale
+# SurvivalNeeds — Hunger & Thirst for Hytale
 
 Adds two survival bars to Hytale: **hunger** (drumstick icon) and **thirst** (water-drop icon).
 They slowly drain while you play, are restored by eating and drinking, and hurt you when they reach zero.
@@ -6,7 +6,7 @@ They slowly drain while you play, are restored by eating and drinking, and hurt 
 What makes it different: **it is built to be extended.** Any item from any mod can restore hunger and/or thirst,
 with its own values, and without the other mod's author having to write a single line of code.
 
-> **Status:** early version (0.5.0), compiled against server 0.8.
+> **Status:** early version (0.7.0), compiled against server 0.8.1 but **not yet tested in-game**.
 > The Hytale server API is young, see [Known limitations](#known-limitations) and [First launch checklist](#first-launch-checklist).
 
 ---
@@ -21,7 +21,8 @@ with its own values, and without the other mod's author having to write a single
 - **Any item can feed the player**: vanilla foods are pre-configured; other mods plug in through JSON or a Java API.
 - **Per-item values**: an apple can give a bit of both, a steak only hunger, a coconut mostly thirst.
 - **Player-customizable HUD**: every player can move, resize and hide their own bars with a visual editor.
-- **Server-owner control**: the server's own `Nutrition.json` always overrides values coming from mods.
+- **English and French menu**: the HUD editor follows the player's game language (French if it starts with `fr`, English otherwise).
+- **Server control**: `Nutrition.json` has the highest priority and overrides values coming from other mods.
 - **Developer API**: read/change levels, slow or freeze decay, intercept or cancel what a food gives.
 - **Admin commands** to inspect and set values, and a command that tells you the exact ID of the item in your hand.
 
@@ -29,14 +30,27 @@ with its own values, and without the other mod's author having to write a single
 
 ## Installation
 
-1. Put `SurvivalNeeds-x.x.x.jar` in the `mods/` folder of your server / world.
+1. Put `SurvivalNeeds-0.7.0.jar` in the `mods/` folder of your server / world.
 2. Start the server once. The mod creates `plugin-data/SurvivalNeeds/` with:
    - `Config.json`: decay, damage, detection and HUD settings
-   - `Nutrition.json`: server-owner nutrition values (highest priority)
+   - `Nutrition.json`: the mod's default nutrition values (highest priority), **refreshed on every mod update**
    - `nutrition.d/`: drop-in folder for files provided by other mods or packs
 3. Edit the files, then run `/needs reload` (no restart needed, except `Detection.PollIntervalMs`).
 
+### Updating the mod
+
+When you install a new version, `Nutrition.json` and `nutrition.d/Example_OtherMod.json` are **replaced by the new
+defaults** on the next start (items added, removed or changed). Your previous copy is kept next to it as
+`Nutrition.json.bak` / `Example_OtherMod.json.bak`, so you can copy your own tweaks back.
+`Config.json` is never overwritten, and other files in `nutrition.d/` (the ones from other mods) are never touched.
+A `/needs reload` never overwrites anything.
+
 Requires a Hytale server **0.8.0 or newer**.
+
+### Building from source
+
+1. Copy `HytaleServer.jar` into `libs/`.
+2. Run `gradle jar` (Java 25) → `build/libs/SurvivalNeeds-0.7.0.jar`.
 
 ---
 
@@ -78,7 +92,7 @@ Add `--player=Name` to target another player (mandatory from the console).
 
 ### HUD commands (every player)
 
-`/needshud` opens a visual editor (sliders, with a schematic preview of the base HUD). Fallback commands:
+`/needshud` opens a visual editor (sliders, with a schematic preview of the base HUD), in English or French depending on your game language. Fallback commands (English only):
 
 | Command                                           | Effect                                                                                                     |
 | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
@@ -95,16 +109,16 @@ Add `--player=Name` to target another player (mandatory from the console).
 There are **three ways**, from "no code at all" to "full control". Pick the one that fits.
 When the same item is defined in several places, the **strongest source wins**:
 
-| Priority    | Source                                         | Who it is for                               |
-| ----------- | ---------------------------------------------- | ------------------------------------------- |
-| 1 (highest) | `plugin-data/SurvivalNeeds/Nutrition.json`     | The server owner. Always has the last word. |
-| 2           | `plugin-data/SurvivalNeeds/nutrition.d/*.json` | Other mods / packs, no code.                |
-| 3 (lowest)  | Java API (`SurvivalNeedsApi`)                  | Mod developers.                             |
+| Priority    | Source                                         | Who it is for                                                         |
+| ----------- | ---------------------------------------------- | --------------------------------------------------------------------- |
+| 1 (highest) | `plugin-data/SurvivalNeeds/Nutrition.json`     | The mod's own values. Replaced on each mod update (a `.bak` is kept). |
+| 2           | `plugin-data/SurvivalNeeds/nutrition.d/*.json` | Other mods / packs, no code.                                          |
+| 3 (lowest)  | Java API (`SurvivalNeedsApi`)                  | Mod developers.                                                       |
 
 For one item: an **exact ID match** wins first (strongest source first); if there is none, the **most specific pattern**
 (the one with the most literal characters) is used.
 
-### Step 0 Find the item IDs
+### Step 0 — Find the item IDs
 
 You need the exact item ID of whatever you want to make edible.
 
@@ -113,7 +127,7 @@ You need the exact item ID of whatever you want to make edible.
   writes its ID to the server log.
 - **In the other mod's files:** the ID is the file name of the item under `Server/Item/Items/`.
 
-### Method A No code: a JSON file (recommended for most cases)
+### Method A — No code: a JSON file (recommended for most cases)
 
 Create a `.json` file and drop it into `plugin-data/SurvivalNeeds/nutrition.d/`
 (for example `plugin-data/SurvivalNeeds/nutrition.d/CoolMod.json`), then run `/needs reload`.
@@ -141,12 +155,14 @@ Rules:
   copy it and remove the `_` to activate an entry.
 - Files in `nutrition.d/` are read in alphabetical order. A malformed file is skipped with a warning in the log.
 
-### Method B Make the server owner the decision-maker
+### Method B — Edit `Nutrition.json` yourself
 
-If you run the server and want to tune someone else's mod, simply add its items to `Nutrition.json`.
-It overrides everything else, including values shipped by the mod itself.
+If you run the server and want to tune values, edit `Nutrition.json`. It overrides everything else.
+Keep in mind that the file is **replaced when SurvivalNeeds is updated**: your previous version is saved as
+`Nutrition.json.bak`, so re-apply your changes afterwards. To keep changes across updates, put them in your own file
+inside `nutrition.d/` instead (but note that `Nutrition.json` wins over it for items defined in both).
 
-### Method C Java API (for mod developers)
+### Method C — Java API (for mod developers)
 
 **1. Declare the dependency** in your mod's `manifest.json`:
 
@@ -194,7 +210,7 @@ SurvivalNeedsApi.addLevel(playerId, NeedType.THIRST, -20f);   // negative = lose
 SurvivalNeedsApi.setLevel(playerId, NeedType.HUNGER, 100f);
 
 // Look up the nutrition of any item.
-Nutrition n = SurvivalNeedsApi.getNutrition("Food_Apple");
+Nutrition n = SurvivalNeedsApi.getNutrition("Plant_Fruit_Apple");
 ```
 
 | Method                                  | Purpose                                                    |
@@ -229,7 +245,7 @@ item ends up consumed on use.
 - [ ] The items are consumable and removed from the inventory when used.
 - [ ] I added values through `nutrition.d/*.json`, `Nutrition.json` or the API.
 - [ ] I ran `/needs reload` and tested in **survival/adventure** mode (see limitations for creative mode).
-- [ ] If the server owner changed my values in `Nutrition.json`, that is expected: it has the highest priority.
+- [ ] If `Nutrition.json` already defines one of my items, it wins over my file (it has the highest priority).
 
 ---
 
@@ -248,6 +264,7 @@ They are just examples: edit them freely, and use `/needs item` if a vanilla ID 
   would also count.
 - **Creative mode:** the item is not removed, so nothing is gained. Test in adventure mode.
 - **Only one custom HUD per player:** it can conflict with other HUD mods.
+- **The Escape menu** (client side) cannot be detected by the server, so the bars stay visible there.
 
 ## First launch checklist
 

@@ -17,6 +17,7 @@ import dev.survivalneeds.SurvivalNeedsPlugin;
 import dev.survivalneeds.api.NeedType;
 import dev.survivalneeds.core.HudLayouts.Bar;
 import dev.survivalneeds.core.HudLayouts.Layout;
+import dev.survivalneeds.core.UiTexts;
 
 import javax.annotation.Nonnull;
 
@@ -36,11 +37,13 @@ public class HudEditorPage extends InteractiveCustomUIPage<HudEditorPage.Data> {
     }
 
     private final SurvivalNeedsPlugin plugin;
+    private final boolean french;
     private boolean hungerSelected = true;
 
     public HudEditorPage(PlayerRef playerRef, SurvivalNeedsPlugin plugin) {
         super(playerRef, CustomPageLifetime.CanDismiss, Data.CODEC);
         this.plugin = plugin;
+        this.french = UiTexts.isFrench(playerRef.getLanguage());
     }
 
     @Override
@@ -51,7 +54,7 @@ public class HudEditorPage extends InteractiveCustomUIPage<HudEditorPage.Data> {
         ui.append("HUD/SurvivalNeeds/NeedsHud.ui");
         ui.set("#HungerBar.Value", plugin.service().read(ref, store, NeedType.HUNGER) / 100f);
         ui.set("#ThirstBar.Value", plugin.service().read(ref, store, NeedType.THIRST) / 100f);
-        ui.append("Pages/SurvivalNeedsHudEditor.ui");
+        ui.append(UiTexts.editorPage(french));
         for (String button : new String[]{"Hunger", "Thirst", "Toggle", "Reset", "Done"}) {
             events.addEventBinding(CustomUIEventBindingType.Activating, "#" + button,
                     EventData.of("Action", button), false);
@@ -116,8 +119,7 @@ public class HudEditorPage extends InteractiveCustomUIPage<HudEditorPage.Data> {
 
     private void showSelected(UICommandBuilder ui) {
         Bar b = selected();
-        ui.set("#Selected.Text", "Editing: " + (hungerSelected ? "hunger" : "thirst")
-                + (b.visible() ? "" : " (hidden)"));
+        ui.set("#Selected.Text", UiTexts.editing(french, hungerSelected, b.visible()));
         ui.set("#X.Value", Math.min(b.x(), 1900));
         ui.set("#Y.Value", Math.min(b.y(), 1050));
         ui.set("#Length.Value", b.length());

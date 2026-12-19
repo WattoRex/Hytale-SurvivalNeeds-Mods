@@ -46,7 +46,7 @@ public class SurvivalNeedsPlugin extends JavaPlugin {
     @Override
     protected void setup() {
         instance = this;
-        loader = new ConfigLoader(Path.of("plugin-data", "SurvivalNeeds"), m -> log(Level.WARNING, m));
+        loader = new ConfigLoader(Path.of("plugin-data", "SurvivalNeeds"), m -> log(Level.WARNING, m), m -> log(Level.INFO, m));
         reload();
         hudLayouts = new HudLayouts(Path.of("plugin-data", "SurvivalNeeds", "HudLayouts.json"),
                 m -> log(Level.WARNING, m));
