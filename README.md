@@ -1,4 +1,4 @@
-# SurvivalNeeds — Hunger & Thirst for Hytale
+# SurvivalNeeds Hunger & Thirst for Hytale
 
 Adds two survival bars to Hytale: **hunger** (drumstick icon) and **thirst** (water-drop icon).
 They slowly drain while you play, are restored by eating and drinking, and hurt you when they reach zero.
@@ -118,7 +118,7 @@ When the same item is defined in several places, the **strongest source wins**:
 For one item: an **exact ID match** wins first (strongest source first); if there is none, the **most specific pattern**
 (the one with the most literal characters) is used.
 
-### Step 0 — Find the item IDs
+### Step 0 Find the item IDs
 
 You need the exact item ID of whatever you want to make edible.
 
@@ -127,7 +127,7 @@ You need the exact item ID of whatever you want to make edible.
   writes its ID to the server log.
 - **In the other mod's files:** the ID is the file name of the item under `Server/Item/Items/`.
 
-### Method A — No code: a JSON file (recommended for most cases)
+### Method A No code: a JSON file (recommended for most cases)
 
 Create a `.json` file and drop it into `plugin-data/SurvivalNeeds/nutrition.d/`
 (for example `plugin-data/SurvivalNeeds/nutrition.d/CoolMod.json`), then run `/needs reload`.
@@ -155,14 +155,14 @@ Rules:
   copy it and remove the `_` to activate an entry.
 - Files in `nutrition.d/` are read in alphabetical order. A malformed file is skipped with a warning in the log.
 
-### Method B — Edit `Nutrition.json` yourself
+### Method B Edit `Nutrition.json` yourself
 
 If you run the server and want to tune values, edit `Nutrition.json`. It overrides everything else.
 Keep in mind that the file is **replaced when SurvivalNeeds is updated**: your previous version is saved as
 `Nutrition.json.bak`, so re-apply your changes afterwards. To keep changes across updates, put them in your own file
 inside `nutrition.d/` instead (but note that `Nutrition.json` wins over it for items defined in both).
 
-### Method C — Java API (for mod developers)
+### Method C Java API (for mod developers)
 
 **1. Declare the dependency** in your mod's `manifest.json`:
 
