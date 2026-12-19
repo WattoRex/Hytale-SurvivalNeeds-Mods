@@ -6,7 +6,7 @@ They slowly drain while you play, are restored by eating and drinking, and hurt 
 What makes it different: **it is built to be extended.** Any item from any mod can restore hunger and/or thirst,
 with its own values, and without the other mod's author having to write a single line of code.
 
-> **Status:** early version (0.7.0), compiled against server 0.8.1 but **not yet tested in-game**.
+> **Status:** early version, compiled against server 0.8.0
 > The Hytale server API is young, see [Known limitations](#known-limitations) and [First launch checklist](#first-launch-checklist).
 
 ---
@@ -46,11 +46,6 @@ defaults** on the next start (items added, removed or changed). Your previous co
 A `/needs reload` never overwrites anything.
 
 Requires a Hytale server **0.8.0 or newer**.
-
-### Building from source
-
-1. Copy `HytaleServer.jar` into `libs/`.
-2. Run `gradle jar` (Java 25) → `build/libs/SurvivalNeeds-0.7.0.jar`.
 
 ---
 
