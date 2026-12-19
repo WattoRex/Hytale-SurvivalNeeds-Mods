@@ -38,11 +38,6 @@ with its own values, and without the other mod's author having to write a single
 
 Requires a Hytale server **0.8.0 or newer**.
 
-### Building from source
-
-1. Copy `HytaleServer.jar` into `libs/`.
-2. Run `gradle jar` (Java 25) → `build/libs/SurvivalNeeds-0.7.0.jar`.
-
 ---
 
 ## Configuration (`Config.json`)
